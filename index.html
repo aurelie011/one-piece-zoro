@@ -1,0 +1,457 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#071522">
+  <meta name="description" content="Découvre l'équipage du Chapeau de paille et pars à l'aventure sur Grand Line.">
+  <title>Le Chapeau de paille — Équipage</title>
+  <style>
+    :root {
+      color-scheme: dark;
+      --ink: #f5f0df;
+      --muted: #a9b5b6;
+      --ocean: #071522;
+      --panel: #102535;
+      --gold: #f3bd55;
+      --red: #e85d45;
+      --line: rgba(245, 240, 223, .14);
+    }
+
+    * { box-sizing: border-box; }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      margin: 0;
+      color: var(--ink);
+      background:
+        radial-gradient(ellipse at 50% 0, rgba(38, 91, 107, .3), transparent 50%),
+        var(--ocean);
+      font-family: "Trebuchet MS", Arial, sans-serif;
+    }
+
+    a { color: inherit; text-decoration: none; }
+
+    .wrap { width: min(1120px, calc(100% - 40px)); margin: 0 auto; }
+
+    header {
+      position: absolute;
+      z-index: 2;
+      inset: 0 0 auto;
+      border-bottom: 1px solid rgba(255,255,255,.12);
+    }
+
+    .nav {
+      min-height: 76px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 24px;
+    }
+
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      font-weight: 900;
+      letter-spacing: .08em;
+      text-transform: uppercase;
+    }
+
+    .brand-mark { font-size: 1.65rem; }
+
+    .nav-links { display: flex; gap: 26px; color: #e2e5dc; font-size: .9rem; }
+    .nav-links a:hover { color: var(--gold); }
+
+    .hero {
+      min-height: 630px;
+      display: grid;
+      align-items: center;
+      overflow: hidden;
+      position: relative;
+      background:
+        linear-gradient(90deg, rgba(7,21,34,.97) 0%, rgba(7,21,34,.77) 48%, rgba(7,21,34,.22) 100%),
+        radial-gradient(ellipse at 80% 60%, #24596a 0, #102d3d 30%, #071522 72%);
+    }
+
+    .hero::after {
+      content: "☠";
+      position: absolute;
+      right: max(4vw, calc((100vw - 1200px) / 2));
+      top: 50%;
+      transform: translateY(-45%) rotate(-12deg);
+      color: rgba(243, 189, 85, .11);
+      font-size: clamp(220px, 38vw, 500px);
+      line-height: 1;
+      pointer-events: none;
+    }
+
+    .hero-content { position: relative; z-index: 1; padding: 145px 0 90px; max-width: 700px; }
+
+    .eyebrow {
+      color: var(--gold);
+      text-transform: uppercase;
+      font-size: .76rem;
+      font-weight: 800;
+      letter-spacing: .22em;
+    }
+
+    h1 {
+      margin: 16px 0;
+      max-width: 650px;
+      font-family: Georgia, serif;
+      font-size: clamp(3rem, 8vw, 6.7rem);
+      line-height: .92;
+      letter-spacing: -.055em;
+    }
+
+    h1 span { color: var(--gold); }
+    .hero p { max-width: 520px; color: #cad3d0; line-height: 1.75; font-size: 1.05rem; }
+
+    .button {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      margin-top: 20px;
+      padding: 13px 19px;
+      border-radius: 4px;
+      color: #1d1b14;
+      background: var(--gold);
+      font-size: .86rem;
+      font-weight: 900;
+      text-transform: uppercase;
+      letter-spacing: .06em;
+      transition: transform .2s, background .2s;
+    }
+
+    .button:hover { transform: translateY(-2px); background: #ffd47c; }
+
+    main { padding: 78px 0 90px; }
+
+    .section-heading {
+      display: flex;
+      align-items: end;
+      justify-content: space-between;
+      gap: 24px;
+      margin-bottom: 28px;
+    }
+
+    h2 { margin: 8px 0 0; font: 700 clamp(2rem, 5vw, 3.2rem)/1 Georgia, serif; }
+    .section-copy { max-width: 390px; margin: 0; color: var(--muted); line-height: 1.65; }
+
+    .toolbar {
+      display: flex;
+      justify-content: space-between;
+      gap: 18px;
+      margin: 30px 0 22px;
+    }
+
+    .filters { display: flex; flex-wrap: wrap; gap: 8px; }
+
+    .filter {
+      border: 1px solid var(--line);
+      border-radius: 999px;
+      padding: 9px 14px;
+      color: #c7d0cd;
+      background: transparent;
+      font: inherit;
+      font-size: .82rem;
+      cursor: pointer;
+    }
+
+    .filter:hover, .filter[aria-pressed="true"] {
+      color: #17180f;
+      border-color: var(--gold);
+      background: var(--gold);
+    }
+
+    .search {
+      width: min(250px, 100%);
+      border: 1px solid var(--line);
+      border-radius: 4px;
+      padding: 10px 12px;
+      color: var(--ink);
+      background: rgba(255,255,255,.04);
+      font: inherit;
+    }
+
+    .search::placeholder { color: #9da9a9; }
+    .search:focus-visible, .filter:focus-visible, a:focus-visible { outline: 2px solid var(--gold); outline-offset: 3px; }
+
+    .crew-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 18px; }
+
+    .card {
+      overflow: hidden;
+      border: 1px solid var(--line);
+      border-radius: 7px;
+      background: linear-gradient(150deg, rgba(20,47,63,.95), rgba(11,30,44,.95));
+      transition: transform .22s, border-color .22s;
+    }
+
+    .card:hover { transform: translateY(-5px); border-color: rgba(243,189,85,.65); }
+    .portrait { height: 210px; position: relative; overflow: hidden; background: linear-gradient(140deg, #1d5363, #112535 70%); }
+
+    .portrait::before, .portrait::after {
+      content: "";
+      position: absolute;
+      border: 1px solid rgba(243,189,85,.15);
+      border-radius: 50%;
+      pointer-events: none;
+    }
+
+    .portrait::before { width: 210px; height: 210px; top: 35px; left: 50%; transform: translateX(-50%); }
+    .portrait::after { width: 160px; height: 160px; top: 60px; left: 50%; transform: translateX(-50%); }
+
+    .portrait img {
+      position: absolute;
+      z-index: 1;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .portrait.has-image .portrait-fallback { display: none; }
+
+    .portrait-fallback {
+      position: absolute;
+      inset: 0;
+      display: grid;
+      place-content: center;
+      justify-items: center;
+      gap: 8px;
+      color: rgba(245,240,223,.88);
+      text-align: center;
+    }
+
+    .portrait-fallback .icon { font-size: 3.2rem; filter: drop-shadow(0 5px 10px rgba(0,0,0,.25)); }
+    .portrait-fallback small { color: #bdc9c4; font-size: .68rem; letter-spacing: .1em; text-transform: uppercase; }
+    .card-body { padding: 17px 17px 19px; }
+
+    .role { color: var(--gold); font-size: .68rem; font-weight: 800; letter-spacing: .14em; text-transform: uppercase; }
+    .card h3 { margin: 6px 0 5px; font: 700 1.35rem Georgia, serif; }
+    .bounty { color: #d6dcda; font-size: .84rem; }
+    .bounty strong { color: var(--ink); }
+
+    .empty-state { display: none; grid-column: 1/-1; padding: 28px; color: var(--muted); text-align: center; }
+
+    .adventure {
+      margin-top: 82px;
+      padding: 32px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 25px;
+      border: 1px solid rgba(243,189,85,.3);
+      border-radius: 7px;
+      background: linear-gradient(100deg, rgba(243,189,85,.11), rgba(16,37,53,.65));
+    }
+
+    .adventure p { max-width: 600px; margin: 9px 0 0; color: var(--muted); line-height: 1.65; }
+    .adventure .button { flex: 0 0 auto; margin: 0; }
+
+    footer { border-top: 1px solid var(--line); padding: 23px 0; color: var(--muted); font-size: .8rem; }
+    .footer-inner { display: flex; justify-content: space-between; gap: 20px; }
+
+    @media (max-width: 900px) {
+      .crew-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+      .hero { min-height: 570px; }
+    }
+
+    @media (max-width: 650px) {
+      .wrap { width: min(100% - 28px, 1120px); }
+      .nav { min-height: 64px; }
+      .nav-links { gap: 14px; font-size: .8rem; }
+      .nav-links a:first-child { display: none; }
+      .hero { min-height: 560px; }
+      .hero-content { padding-top: 120px; }
+      .hero::after { right: -40px; top: 65%; opacity: .7; }
+      .section-heading, .toolbar, .adventure, .footer-inner { align-items: stretch; flex-direction: column; }
+      .section-copy { max-width: 520px; }
+      .toolbar { gap: 14px; }
+      .search { width: 100%; }
+      .crew-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+      .portrait { height: 175px; }
+      .card-body { padding: 14px 12px 16px; }
+      .card h3 { font-size: 1.18rem; }
+      .adventure { padding: 24px; }
+      .adventure .button { align-self: flex-start; }
+    }
+
+    @media (max-width: 390px) {
+      .crew-grid { grid-template-columns: 1fr; }
+      .portrait { height: 230px; }
+      .brand { font-size: .85rem; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <nav class="nav wrap" aria-label="Navigation principale">
+      <a class="brand" href="#" aria-label="Accueil — Le Chapeau de paille">
+        <span class="brand-mark" aria-hidden="true">☠</span>
+        <span>Grand Line</span>
+      </a>
+      <div class="nav-links">
+        <a href="#equipage">L’équipage</a>
+        <a href="#aventure">L’aventure</a>
+      </div>
+    </nav>
+  </header>
+
+  <section class="hero">
+    <div class="hero-content wrap">
+      <div class="eyebrow">Une bande · Un rêve · Grand Line</div>
+      <h1>Le Chapeau<br>de <span>paille.</span></h1>
+      <p>Un équipage haut en couleur, prêt à traverser les mers et à poursuivre le plus grand des rêves. Fais connaissance avec les membres de l’aventure.</p>
+      <a class="button" href="#equipage">Rencontrer l’équipage <span aria-hidden="true">→</span></a>
+    </div>
+  </section>
+
+  <main class="wrap">
+    <section id="equipage" aria-labelledby="crew-title">
+      <div class="section-heading">
+        <div>
+          <div class="eyebrow">Les compagnons de route</div>
+          <h2 id="crew-title">L’équipage</h2>
+        </div>
+        <p class="section-copy">Dix personnalités, dix talents et une même famille. Filtre les membres par rôle ou recherche un nom.</p>
+      </div>
+
+      <div class="toolbar">
+        <div class="filters" role="group" aria-label="Filtrer par rôle">
+          <button class="filter" type="button" data-filter="all" aria-pressed="true">Tout l’équipage</button>
+          <button class="filter" type="button" data-filter="combat" aria-pressed="false">Combattants</button>
+          <button class="filter" type="button" data-filter="navigation" aria-pressed="false">Navigation</button>
+          <button class="filter" type="button" data-filter="soutien" aria-pressed="false">Soutien</button>
+        </div>
+        <input class="search" type="search" id="search" placeholder="Rechercher un membre…" aria-label="Rechercher un membre">
+      </div>
+
+      <div class="crew-grid" id="crew-grid">
+        <article class="card" data-name="Monkey D. Luffy" data-role="combat">
+          <div class="portrait">
+            <div class="portrait-fallback"><span class="icon" aria-hidden="true">👒</span><small>Ajoute ton image</small></div>
+            <img src="images/luffy.jpg" alt="Monkey D. Luffy" onload="this.parentElement.classList.add('has-image')" onerror="this.remove()">
+          </div>
+          <div class="card-body"><div class="role">Capitaine</div><h3>Monkey D. Luffy</h3><div class="bounty">Prime : <strong>3 000 000 000 ฿</strong></div></div>
+        </article>
+        <article class="card" data-name="Roronoa Zoro" data-role="combat">
+          <div class="portrait">
+            <div class="portrait-fallback"><span class="icon" aria-hidden="true">⚔️</span><small>Ajoute ton image</small></div>
+            <img src="images/zoro.jpg" alt="Roronoa Zoro" onload="this.parentElement.classList.add('has-image')" onerror="this.remove()">
+          </div>
+          <div class="card-body"><div class="role">Combattant · Second</div><h3>Roronoa Zoro</h3><div class="bounty">Prime : <strong>1 111 000 000 ฿</strong></div></div>
+        </article>
+        <article class="card" data-name="Nami" data-role="navigation">
+          <div class="portrait">
+            <div class="portrait-fallback"><span class="icon" aria-hidden="true">🧭</span><small>Ajoute ton image</small></div>
+            <img src="images/nami.jpg" alt="Nami" onload="this.parentElement.classList.add('has-image')" onerror="this.remove()">
+          </div>
+          <div class="card-body"><div class="role">Navigatrice</div><h3>Nami</h3><div class="bounty">Prime : <strong>366 000 000 ฿</strong></div></div>
+        </article>
+        <article class="card" data-name="Usopp" data-role="combat">
+          <div class="portrait">
+            <div class="portrait-fallback"><span class="icon" aria-hidden="true">🎯</span><small>Ajoute ton image</small></div>
+            <img src="images/usopp.jpg" alt="Usopp" onload="this.parentElement.classList.add('has-image')" onerror="this.remove()">
+          </div>
+          <div class="card-body"><div class="role">Tireur d’élite</div><h3>Usopp</h3><div class="bounty">Prime : <strong>500 000 000 ฿</strong></div></div>
+        </article>
+        <article class="card" data-name="Sanji" data-role="combat">
+          <div class="portrait">
+            <div class="portrait-fallback"><span class="icon" aria-hidden="true">🍳</span><small>Ajoute ton image</small></div>
+            <img src="images/sanji.jpg" alt="Sanji" onload="this.parentElement.classList.add('has-image')" onerror="this.remove()">
+          </div>
+          <div class="card-body"><div class="role">Cuisinier</div><h3>Sanji</h3><div class="bounty">Prime : <strong>1 032 000 000 ฿</strong></div></div>
+        </article>
+        <article class="card" data-name="Tony Tony Chopper" data-role="soutien">
+          <div class="portrait">
+            <div class="portrait-fallback"><span class="icon" aria-hidden="true">🩺</span><small>Ajoute ton image</small></div>
+            <img src="images/chopper.jpg" alt="Tony Tony Chopper" onload="this.parentElement.classList.add('has-image')" onerror="this.remove()">
+          </div>
+          <div class="card-body"><div class="role">Médecin</div><h3>Tony Tony Chopper</h3><div class="bounty">Prime : <strong>1 000 ฿</strong></div></div>
+        </article>
+        <article class="card" data-name="Nico Robin" data-role="soutien">
+          <div class="portrait">
+            <div class="portrait-fallback"><span class="icon" aria-hidden="true">📚</span><small>Ajoute ton image</small></div>
+            <img src="images/robin.jpg" alt="Nico Robin" onload="this.parentElement.classList.add('has-image')" onerror="this.remove()">
+          </div>
+          <div class="card-body"><div class="role">Archéologue</div><h3>Nico Robin</h3><div class="bounty">Prime : <strong>930 000 000 ฿</strong></div></div>
+        </article>
+        <article class="card" data-name="Franky" data-role="soutien">
+          <div class="portrait">
+            <div class="portrait-fallback"><span class="icon" aria-hidden="true">🔧</span><small>Ajoute ton image</small></div>
+            <img src="images/franky.jpg" alt="Franky" onload="this.parentElement.classList.add('has-image')" onerror="this.remove()">
+          </div>
+          <div class="card-body"><div class="role">Charpentier</div><h3>Franky</h3><div class="bounty">Prime : <strong>394 000 000 ฿</strong></div></div>
+        </article>
+        <article class="card" data-name="Brook" data-role="soutien">
+          <div class="portrait">
+            <div class="portrait-fallback"><span class="icon" aria-hidden="true">🎻</span><small>Ajoute ton image</small></div>
+            <img src="images/brook.jpg" alt="Brook" onload="this.parentElement.classList.add('has-image')" onerror="this.remove()">
+          </div>
+          <div class="card-body"><div class="role">Musicien</div><h3>Brook</h3><div class="bounty">Prime : <strong>383 000 000 ฿</strong></div></div>
+        </article>
+        <article class="card" data-name="Jinbe" data-role="combat">
+          <div class="portrait">
+            <div class="portrait-fallback"><span class="icon" aria-hidden="true">🌊</span><small>Ajoute ton image</small></div>
+            <img src="images/jinbe.jpg" alt="Jinbe" onload="this.parentElement.classList.add('has-image')" onerror="this.remove()">
+          </div>
+          <div class="card-body"><div class="role">Timonier</div><h3>Jinbe</h3><div class="bounty">Prime : <strong>1 100 000 000 ฿</strong></div></div>
+        </article>
+        <p class="empty-state" id="empty-state">Aucun membre ne correspond à ta recherche.</p>
+      </div>
+    </section>
+
+    <section class="adventure" id="aventure">
+      <div>
+        <div class="eyebrow">La mer est vaste</div>
+        <h2>À chacun son rêve.</h2>
+        <p>Leur voyage ne fait que commencer. Prépare le cap, hisse les voiles et que l’aventure continue !</p>
+      </div>
+      <a class="button" href="#equipage">Revoir l’équipage <span aria-hidden="true">↑</span></a>
+    </section>
+  </main>
+
+  <footer>
+    <div class="wrap footer-inner">
+      <span>Fan page non officielle, créée pour le plaisir des fans.</span>
+      <span>Les visuels ne sont pas inclus : ajoute tes propres images autorisées dans <code>images/</code>.</span>
+    </div>
+  </footer>
+
+  <script>
+    const cards = [...document.querySelectorAll(".card")];
+    const filters = [...document.querySelectorAll(".filter")];
+    const search = document.querySelector("#search");
+    const emptyState = document.querySelector("#empty-state");
+    let activeFilter = "all";
+
+    function updateCards() {
+      const query = search.value.trim().toLocaleLowerCase("fr");
+      let visibleCount = 0;
+
+      cards.forEach((card) => {
+        const matchesRole = activeFilter === "all" || card.dataset.role === activeFilter;
+        const matchesSearch = card.dataset.name.toLocaleLowerCase("fr").includes(query);
+        const visible = matchesRole && matchesSearch;
+        card.hidden = !visible;
+        if (visible) visibleCount++;
+      });
+
+      emptyState.style.display = visibleCount ? "none" : "block";
+    }
+
+    filters.forEach((button) => {
+      button.addEventListener("click", () => {
+        activeFilter = button.dataset.filter;
+        filters.forEach((filter) => filter.setAttribute("aria-pressed", String(filter === button)));
+        updateCards();
+      });
+    });
+
+    search.addEventListener("input", updateCards);
+  </script>
+</body>
+</html>
